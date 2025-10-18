@@ -2,10 +2,12 @@ export class Elevator extends GameClasses.GameObjectWithInteraction {
     constructor(input) {
         super(input);
 
-        const { speed, delayDuration, colony, } = input;
+        const { speed, delayDuration, safetyMargin, colony, } = input;
         this.currentLevelIndex = colony.firstLevelWithControlRoom.index;
         this.width = this.baseComponent.width;
         this.height = this.baseComponent.height;
+        this.safetyLeft = this.x + safetyMargin;
+        this.safetyRight = this.x + this.width - safetyMargin;
         this.speed = speed;
         this.delayDuration = delayDuration;
         this.delayTimer = 0; // counts down when elevator reaches a level
@@ -57,7 +59,7 @@ export class Elevator extends GameClasses.GameObjectWithInteraction {
 
     isPlayerOn(input) {
         const { player } = input;
-        return player.x + (player.width / 2) >= this.x && player.x + (player.width / 2) < this.x + this.width;
+        return player.interactionX >= this.safetyLeft && player.interactionX <= this.safetyRight;
     }
 
     checkVisibility(input) {
@@ -73,8 +75,8 @@ export class Elevator extends GameClasses.GameObjectWithInteraction {
     }
 
     calculateInteractionBound(input) {
-        const x = this.baseComponent.x;
-        const right = x + this.baseComponent.width;
+        const x = this.safetyLeft;
+        const right = this.safetyRight;
         const top = this.componentList.railGuard.y
         const bottom = this.baseComponent.y + this.baseComponent.height;
         const y = top + ((bottom - top) / 2);
@@ -105,7 +107,6 @@ export class Elevator extends GameClasses.GameObjectWithInteraction {
             else if (button == 's' && this.currentLevelIndex < colony.levelListInOrder.length - 1) {
                 this.currentLevelIndex = this.currentLevelIndex + 1;
                 nextLevel = colony.levelListInOrder[this.currentLevelIndex];
-
             }
         }
         if (nextLevel) {

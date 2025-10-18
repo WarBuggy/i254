@@ -37,6 +37,7 @@ export class GameManager extends GameClasses.MainApp {
             y: this.colony.firstLevelWithControlRoom.groundY,
             speed: interiorData.elevatorSpeed,
             delayDuration: interiorData.elevatorDelayDuration,
+            safetyMargin: interiorData.elevatorSafetyMargin,
             animationData: this.modData[Shared.MOD_STRING.MOD_DATA_TYPE.ANIMATION_DATA].elevator,
             interactionData: this.modData[Shared.MOD_STRING.MOD_DATA_TYPE.INTERACTION_DATA].elevator,
             colony: this.colony,

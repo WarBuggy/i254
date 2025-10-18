@@ -21,6 +21,7 @@ export default {
                 elevatorMarginRight: 32,
                 elevatorSpeed: 1, // per 1 ms
                 elevatorDelayDuration: 200,
+                elevatorSafetyMargin: 40,
             },
         },
         {

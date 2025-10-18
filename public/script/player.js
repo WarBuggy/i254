@@ -60,7 +60,6 @@ export class Player extends GameClasses.GameObjectWithAnimation {
         // Set animation state based on movement
         if (this.isMoving) this.setState({ name: 'base', state: 'move', });
         else this.setState({ name: 'base', state: 'idle', });
-
         super.update({ deltaTime, x: this.x, y: this.y, isFlipped: !this.facingRight, });
     }
 
