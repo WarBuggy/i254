@@ -41,6 +41,7 @@ export class Elevator extends GameClasses.GameObjectWithInteraction {
                 this.y = this.targetY;
                 this.movingVertically = false;
                 player.interactWith = null;
+                player.y = this.y - player.height;
                 this.startDelay();
             }
         }
