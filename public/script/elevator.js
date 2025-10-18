@@ -14,7 +14,6 @@ export class Elevator extends GameClasses.GameObjectWithInteraction {
 
         this.targetY = this.y;
         this.movingVertically = false;
-        this.playerIsOn = false; // added initialization
     }
 
     startDelay() {
@@ -47,20 +46,15 @@ export class Elevator extends GameClasses.GameObjectWithInteraction {
         }
 
         // Update animation state
-        this.playerIsOn = this.isPlayerOn({ player, });
+        const playerIsOn = this.interactableList.length > 0;
         const name = 'base';
         if (this.movingVertically && this.targetY < this.y) this.setState({ name, state: 'up' });
         else if (this.movingVertically && this.targetY > this.y) this.setState({ name, state: 'down' });
-        else if (this.playerIsOn && !this.movingVertically) this.setState({ name, state: 'ready' });
-        else if (!this.playerIsOn) this.setState({ name, state: 'idle' });
+        else if (playerIsOn && !this.movingVertically) this.setState({ name, state: 'ready' });
+        else if (!playerIsOn) this.setState({ name, state: 'idle' });
 
         // Update animation frames
-        super.update({ deltaTime, x: this.x, y: this.y, player, });
-    }
-
-    isPlayerOn(input) {
-        const { player } = input;
-        return player.interactionX >= this.safetyLeft && player.interactionX <= this.safetyRight;
+        super.update({ deltaTime, x: this.x, y: this.y, });
     }
 
     checkVisibility(input) {
@@ -85,7 +79,6 @@ export class Elevator extends GameClasses.GameObjectWithInteraction {
     }
 
     getInteractableList(input) {
-        this.interactableList = [];
         if (this.movingVertically) {
             return;
         }
@@ -93,12 +86,8 @@ export class Elevator extends GameClasses.GameObjectWithInteraction {
     }
 
     handleInput(input) {
-        const { colony, button, player, } = input;
-
-        // Determine if player is on elevator
-        // this.playerIsOn = this.isPlayerOn({ player });
-
-        // Handle vertical input only if player is on and delay expired
+        const { colony, button, } = input;
+        let interacted = false;
         let nextLevel = null;
         if (this.delayTimer <= 0 && !this.movingVertically) {
             if (button == 'w' && this.currentLevelIndex > 0) {
@@ -113,7 +102,8 @@ export class Elevator extends GameClasses.GameObjectWithInteraction {
         if (nextLevel) {
             this.targetY = nextLevel.groundY;
             this.movingVertically = true;
-            player.interactWith = this.animatedObject;
+            interacted = true;
         }
+        return { interacted, };
     }
 }

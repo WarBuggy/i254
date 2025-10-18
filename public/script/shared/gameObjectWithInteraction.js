@@ -30,8 +30,9 @@ export class GameObjectWithInteraction extends GameClasses.GameObjectWithAnimati
         this.interactableList = [];
     }
 
-    postUpdate(input) {
-        super.postUpdate(input);
+    preUpdate(input) {
+        super.preUpdate(input);
+        this.interactableList = [];
         this.getInteractableList(input);
     }
 
@@ -45,7 +46,6 @@ export class GameObjectWithInteraction extends GameClasses.GameObjectWithAnimati
     }
 
     getInteractableList(input) {
-        this.interactableList = [];
         if (!this.isVisible) {
             return;
         }
@@ -71,7 +71,8 @@ export class GameObjectWithInteraction extends GameClasses.GameObjectWithAnimati
             const { comp, } = interactionPoint;
             for (const button of interactionPoint.buttonList) {
                 if (inputManager.isPressed({ key: button, })) {
-                    this.handleInput({ comp, button, colony, player, });
+                    const { interacted, } = this.handleInput({ comp, button, colony, });
+                    if (interacted) player.interactWith = { name: this.animatedObject, comp, };
                 }
             }
         }

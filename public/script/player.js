@@ -19,7 +19,6 @@ export class Player extends GameClasses.GameObjectWithAnimation {
 
     updatePosition(input) {
         const { deltaTime, inputManager, mapLimit, } = input;
-
         if (this.interactWith) {
             return;
         }
@@ -46,15 +45,17 @@ export class Player extends GameClasses.GameObjectWithAnimation {
         this.interactionX = this.x + this.interactionOffsetX;
     }
 
-    postUpdate(input) {
+    update(input) {
         const { deltaTime, gowaInstanceList, } = input;
-        // If on a moving elevator, just follow it and idle
-        if (this.interactWith == 'elevator') {
-            const elevator = gowaInstanceList[this.interactWith];
-            this.y = elevator.y - this.height;
-            this.setState({ name: 'base', state: 'idle', });
-            super.update({ deltaTime, x: this.x, y: this.y, isFlipped: !this.facingRight, });
-            return;
+        // If on a moving elevator, just follow it and idle\
+        if (this.interactWith) {
+            if (this.interactWith.name == 'elevator') {
+                const elevator = gowaInstanceList[this.interactWith.name];
+                this.y = elevator.y - this.height;
+                this.setState({ name: 'base', state: 'idle', });
+                super.update({ deltaTime, x: this.x, y: this.y, isFlipped: !this.facingRight, });
+                return;
+            }
         }
 
         // Set animation state based on movement

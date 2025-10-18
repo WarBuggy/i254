@@ -97,7 +97,8 @@ export class GameObjectWithAnimation {
             comp.currentState = comp.defaultState;
         }
 
-        console.log(`[GameObjectWithAnimation] ${taggedString.gameObjectWithAnimationAllSpriteLoaded(this.animatedObject)}`);
+        console.log('[GameObjectWithAnimation] '
+            + taggedString.gameObjectWithAnimationAllSpriteLoaded(this.animatedObject));
     }
 
     update(input) {
@@ -130,7 +131,8 @@ export class GameObjectWithAnimation {
         const { name, state, resetFrameIndex = true, } = input;
         const component = this.componentList[name];
         if (!component) {
-            console.error(`[GameObjectWithAnimation] ${taggedString.gameObjectWithAnimationNoCompFound(name, this.animatedObject)}`);
+            console.error('[GameObjectWithAnimation] ' +
+                taggedString.gameObjectWithAnimationNoCompFound(name, this.animatedObject));
             return;
         }
         if (component.currentState === state) return;
@@ -140,7 +142,8 @@ export class GameObjectWithAnimation {
         const stateData = component.animationList[state];
         if (!state || !stateData || stateData.imageList.length < 1) {
             component.noAnimationPossible = true;
-            console.error(`[GameObjectWithAnimation] ${taggedString.gameObjectWithAnimationFailedStateChange(component, state, this.animatedObject)}`);
+            console.error('[GameObjectWithAnimation] ' +
+                taggedString.gameObjectWithAnimationFailedStateChange(component, state, this.animatedObject));
             return;
         }
 
@@ -150,7 +153,7 @@ export class GameObjectWithAnimation {
         }
     }
 
-    postUpdate(input) {
+    preUpdate(input) {
         this.isVisible = this.checkVisibility(input);
     }
 

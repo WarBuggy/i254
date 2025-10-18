@@ -157,7 +157,7 @@ export class GameManager extends GameClasses.MainApp {
         this.visibleList = [this.player];
 
         for (const object of Object.values(this.gowaInstanceList)) {
-            object.postUpdate({ camera: this.camera, player: this.player, });
+            object.preUpdate({ camera: this.camera, player: this.player, });
             if (object.isVisible) {
                 this.visibleList.push(object);
                 object.checkInput({
@@ -168,7 +168,7 @@ export class GameManager extends GameClasses.MainApp {
             }
         }
 
-        this.player.postUpdate({
+        this.player.update({
             deltaTime, gowaInstanceList: this.gowaInstanceList,
         });
     }
