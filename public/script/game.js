@@ -68,6 +68,9 @@ export class GameManager extends GameClasses.MainApp {
         this.cellList = cellList;
         this.gowaInstanceList = this.collectAllGOWAInstance().result;
         this.visibleList = [];
+        this.promptManager = new GameClasses.PromptManager({
+            promptData: this.modData[Shared.MOD_STRING.MOD_DATA_TYPE.INTERACTION_DATA].prompt,
+        });
     }
 
     collectAllGOWAInstance(input) {
@@ -102,6 +105,7 @@ export class GameManager extends GameClasses.MainApp {
     async loadAllSprite() {
         // Load background
         this.bgImage = await Shared.loadImage({ src: GameManager.BACKGROUND_IMAGE });
+        await this.promptManager.loadImage();
 
         await this.player.loadAllSprite();
         for (const obj of Object.values(this.gowaInstanceList)) {
@@ -155,22 +159,26 @@ export class GameManager extends GameClasses.MainApp {
         this.updateCamera();
 
         this.visibleList = [this.player];
+        const interactableList = [];
 
         for (const object of Object.values(this.gowaInstanceList)) {
             object.preUpdate({ camera: this.camera, player: this.player, });
             if (object.isVisible) {
                 this.visibleList.push(object);
-                object.checkInput({
-                    inputManager: this.inputManager,
-                    colony: this.colony, player: this.player,
-                });
+                if (!this.player.interactWith) {
+                    object.checkInput({
+                        inputManager: this.inputManager,
+                        colony: this.colony, player: this.player,
+                    });
+                    interactableList.push(...object.interactableList);
+                }
                 object.update({ deltaTime, player: this.player, });
             }
         }
-
         this.player.update({
             deltaTime, gowaInstanceList: this.gowaInstanceList,
         });
+        this.promptManager.setPromptList({ interactableList, player: this.player, });
     }
 
     updateCamera(input) {
@@ -199,6 +207,7 @@ export class GameManager extends GameClasses.MainApp {
             colony: this.colony,
             bgImage: this.bgImage,
             visibleList: this.visibleList,
+            interactionPromptList: this.promptManager.promptList,
         });
 
         requestAnimationFrame(() => this.loop());

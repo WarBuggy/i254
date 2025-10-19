@@ -13,7 +13,9 @@ export class Player extends GameClasses.GameObjectWithAnimation {
         this.isMoving = false;
 
         this.interactionOffsetX = generalData.interactionOffsetX;
-        this.interactionX = this.x + this.interactionOffsetX;
+        this.promptOffsetY = generalData.promptOffsetY;
+        this.calculatePositionData();
+
         this.interactWith = null;
     }
 
@@ -42,7 +44,7 @@ export class Player extends GameClasses.GameObjectWithAnimation {
         } else {
             this.isMoving = false;
         }
-        this.interactionX = this.x + this.interactionOffsetX;
+        this.calculatePositionData();
     }
 
     update(input) {
@@ -66,5 +68,10 @@ export class Player extends GameClasses.GameObjectWithAnimation {
 
     checkVisibility(input) {
         return true;
+    }
+
+    calculatePositionData(input) {
+        this.interactionX = this.x + this.interactionOffsetX;
+        this.promptY = this.y + this.promptOffsetY;
     }
 }

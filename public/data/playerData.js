@@ -6,6 +6,7 @@ export default {
             payload: {
                 speed: 1, // per 1 ms
                 interactionOffsetX: 80,
+                promptOffsetY: 156,
             },
         },
     ],

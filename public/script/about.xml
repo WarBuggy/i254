@@ -19,6 +19,7 @@
     <hook>../script/colony.js</hook>
     <hook>../script/player.js</hook>
     <hook>../script/elevator.js</hook>
+    <hook>../script/prompt.js</hook>
     <hook>../script/input.js</hook>
     <hook>../script/draw.js</hook>
     <hook>../script/game.js</hook>

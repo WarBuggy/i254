@@ -23,7 +23,7 @@ export class GameObjectWithInteraction extends GameClasses.GameObjectWithAnimati
                 offsetY: offsetY || 0,
                 width: width || comp.width,
                 height: height || comp.height,
-                comp, buttonList: interactionComp.interaction,
+                comp, interaction: interactionComp.interaction,
             };
             this.interactionList.push(interactionPoint);
         }
@@ -69,10 +69,15 @@ export class GameObjectWithInteraction extends GameClasses.GameObjectWithAnimati
         const { inputManager, colony, player, } = input;
         for (const interactionPoint of this.interactableList) {
             const { comp, } = interactionPoint;
-            for (const button of interactionPoint.buttonList) {
-                if (inputManager.isPressed({ key: button, })) {
-                    const { interacted, } = this.handleInput({ comp, button, colony, });
-                    if (interacted) player.interactWith = { name: this.animatedObject, comp, };
+            for (const data of interactionPoint.interaction) {
+                const { button, } = data;
+                if (inputManager.isPressed({ key: data.button, })) {
+                    try {
+                        const { interacted, } = this.handleInput({ comp, button, colony, });
+                        if (interacted) player.interactWith = { name: this.animatedObject, comp, };
+                    } catch (err) {
+                        console.log(err);
+                    }
                 }
             }
         }

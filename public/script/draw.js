@@ -39,7 +39,7 @@ export class DrawManager {
     draw(input) {
         this.drawDebug(input);
 
-        const { camera, visibleList } = input;
+        const { camera, visibleList, interactionPromptList, } = input;
         const ctx = this.ctx;
 
         const { layerBucket } = this.assignComponentToLayer({ visibleList, });
@@ -64,6 +64,26 @@ export class DrawManager {
                     ctx.drawImage(img, drawX, drawY);
                 }
             }
+        }
+        this.drawInteractionPromptList({ interactionPromptList, camera, });
+    }
+
+    drawInteractionPromptList(input) {
+        const ctx = this.ctx;
+        const { interactionPromptList, camera, } = input;
+        // Draw interaction prompts
+        for (const prompt of interactionPromptList) {
+            const drawX = prompt.borderX - (camera?.x || 0);
+            const drawY = prompt.borderY - (camera?.y || 0);
+
+            ctx.drawImage(prompt.borderImage, drawX, drawY, prompt.borderWidth, prompt.borderHeight);
+
+            // Draw the text
+            ctx.fillStyle = `rgb(${prompt.textColorR}, ${prompt.textColorG}, ${prompt.textColorB})`;
+            ctx.font = `${prompt.fontSize}px ${prompt.font}`;
+            ctx.textAlign = prompt.textAlign;
+            ctx.textBaseline = prompt.textBaseline;
+            ctx.fillText(prompt.button.toUpperCase(), prompt.textX - (camera?.x || 0), prompt.textY - (camera?.y || 0));
         }
     }
 
