@@ -60,6 +60,15 @@ export default {
         },
         {
             dataType: Shared.MOD_STRING.MOD_DATA_TYPE.ANIMATION_DATA,
+            name: 'roundedRect',
+            payload: {
+                roundedCorner: 'asset/misc/roundedCorner.svg',
+                lineThickness: 'asset/misc/lineThickness.svg',
+                originalLineThickness: 10 // from drawing in lineThickness.svg
+            }
+        },
+        {
+            dataType: Shared.MOD_STRING.MOD_DATA_TYPE.ANIMATION_DATA,
             name: 'controlRoom',
             payload: {
                 baseComponent: 'base',

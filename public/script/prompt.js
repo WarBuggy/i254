@@ -2,15 +2,10 @@ export class PromptManager {
     static FONT = 'NotoSans';
 
     constructor(input) {
-        const { promptData, } = input;
+        const { promptData, roundedRect, } = input;
         this.promptData = promptData;
-        console.log(this.promptData);
+        this.roundedRect = roundedRect;
         this.promptList = [];
-    }
-
-    async loadImage(input) {
-        this.borderImage =
-            await Shared.loadImage({ src: this.promptData.borderImage, });
     }
 
     setPromptList(input) {
@@ -107,14 +102,13 @@ export class PromptManager {
 
             const textX = borderX + this.promptData.borderWidth / 2;
             const textY = borderY + this.promptData.borderHeight / 2;
-
             panelPromptList.push({
                 button,
                 borderX,
                 borderY,
                 borderWidth: this.promptData.borderWidth,
                 borderHeight: this.promptData.borderHeight,
-                borderImage: this.borderImage,
+                borderImage: this.roundedRect.rectList.prompt,
                 textX,
                 textY,
                 textColorR: this.promptData.textColorR,

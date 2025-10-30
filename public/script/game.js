@@ -68,8 +68,14 @@ export class GameManager extends GameClasses.MainApp {
         this.cellList = cellList;
         this.gowaInstanceList = this.collectAllGOWAInstance().result;
         this.visibleList = [];
+
+        this.roundedRect = new GameClasses.RoundedRect({
+            data: this.modData[Shared.MOD_STRING.MOD_DATA_TYPE.ANIMATION_DATA].roundedRect,
+            promptData: this.modData[Shared.MOD_STRING.MOD_DATA_TYPE.INTERACTION_DATA].prompt,
+        });
         this.promptManager = new GameClasses.PromptManager({
             promptData: this.modData[Shared.MOD_STRING.MOD_DATA_TYPE.INTERACTION_DATA].prompt,
+            roundedRect: this.roundedRect,
         });
     }
 
@@ -105,7 +111,8 @@ export class GameManager extends GameClasses.MainApp {
     async loadAllSprite() {
         // Load background
         this.bgImage = await Shared.loadImage({ src: GameManager.BACKGROUND_IMAGE });
-        await this.promptManager.loadImage();
+
+        await this.roundedRect.loadAllSprite();
 
         await this.player.loadAllSprite();
         for (const obj of Object.values(this.gowaInstanceList)) {
